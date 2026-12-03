@@ -1,4 +1,4 @@
 #!/bin/bash
 set -e
 
-mise '//2016:check'
+mise '//2026:check'
