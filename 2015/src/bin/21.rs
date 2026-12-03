@@ -120,9 +120,9 @@ struct Loadout<'a> {
 impl Loadout<'_> {
     fn cost(&self) -> u16 {
         self.weapon.cost
-            + self.armor.map(|a| a.cost).unwrap_or_default()
-            + self.ring_1.map(|r1| r1.cost).unwrap_or_default()
-            + self.ring_2.map(|r2| r2.cost).unwrap_or_default()
+            + self.armor.map_or_default(|a| a.cost)
+            + self.ring_1.map_or_default(|r1| r1.cost)
+            + self.ring_2.map_or_default(|r2| r2.cost)
     }
 }
 
@@ -135,11 +135,11 @@ struct Stats {
 impl Stats {
     fn make_player(loadout: &Loadout) -> Self {
         let damage = loadout.weapon.damage
-            + loadout.ring_1.map(|r1| r1.damage).unwrap_or_default()
-            + loadout.ring_2.map(|r2| r2.damage).unwrap_or_default();
-        let armor = loadout.armor.map(|a| a.armor).unwrap_or_default()
-            + loadout.ring_1.map(|r1| r1.armor).unwrap_or_default()
-            + loadout.ring_2.map(|r2| r2.armor).unwrap_or_default();
+            + loadout.ring_1.map_or_default(|r1| r1.damage)
+            + loadout.ring_2.map_or_default(|r2| r2.damage);
+        let armor = loadout.armor.map_or_default(|a| a.armor)
+            + loadout.ring_1.map_or_default(|r1| r1.armor)
+            + loadout.ring_2.map_or_default(|r2| r2.armor);
 
         Self {
             hit_points: 100,
