@@ -1,0 +1,16 @@
+[project]
+name = "aoc2026"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[tool.pytest.ini_options]
+testpaths = ["aoc"]
+pythonpath = ["."]
+addopts = "-ra"

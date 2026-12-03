@@ -83,8 +83,8 @@ impl Password {
             if let Some(i) = next.0.iter().position(|&c| !char_allowed(c)) {
                 // Note: this won't cause a carry because 'z' is a valid char
                 next.0[i] += 1;
-                for j in (i + 1)..8 {
-                    next.0[j] = 0;
+                for item in next.0.iter_mut().skip(i + 1) {
+                    *item = 0;
                 }
             }
 

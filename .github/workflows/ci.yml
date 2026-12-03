@@ -62,3 +62,12 @@ jobs:
         with:
           workspaces: "2025"
       - run: mise run '//2025:check'
+  check-2026:
+    name: "2026 - check"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v4
+        with:
+          experimental: true
+      - run: mise run '//2026:check'

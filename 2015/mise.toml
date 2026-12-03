@@ -1,6 +1,9 @@
 [tasks.format-check]
 run = 'cargo fmt -- --check'
 
+[tasks.quick-check]
+depends = [':format-check']
+
 [tasks.lint]
 run = 'cargo clippy -- -D warnings'
 

@@ -2,5 +2,13 @@
 */target
 */input/*.txt
 
+# Python stuff
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
 2024/**/input.txt
 2024/**/main
+
+2026/inputs
