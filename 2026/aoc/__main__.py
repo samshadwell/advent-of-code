@@ -29,7 +29,7 @@ def main() -> int:
         print(f"no parsing function for day {args.day}", file=sys.stderr)
         return 1
 
-    print("=== Parsing input ===");
+    print("=== Parsing input ===")
     start = perf_counter()
     parsed = parse_fn(data)
     elapsed_ms = (perf_counter() - start) * 1000
