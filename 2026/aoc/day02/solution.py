@@ -13,7 +13,7 @@ INDECES = {
     'v': 5,
 }
 
-def _distance(curr, next) -> int:
+def _distance(curr: int, next: int) -> int:
     if curr == next:
         return 6
     else:
@@ -30,11 +30,13 @@ def part1(input: str) -> int:
 
 def part2(input: str) -> int:
     counts = Counter(input)
-    rearranged = ""
+    distance = 0
+
     curr = 0
     while counts:
         candidates = [(next, _distance(curr, INDECES[next])) for (next, n) in counts.items() if n > 0]
         next = max(candidates, key=lambda c: c[1])[0]
-        rearranged += next * counts[next]
+        distance += _distance(curr, INDECES[next]) + 6 * (counts[next] - 1)
         del counts[next]
-    return part1(rearranged)
+        curr = INDECES[next]
+    return distance
