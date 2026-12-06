@@ -1,11 +1,16 @@
 [tasks.quick-check]
 run = 'ruff check'
 
+[tasks.sync]
+run = 'uv sync --locked'
+
 [tasks.typecheck]
+depends = [':sync']
 run = 'ty check'
 
 [tasks.test]
-run = 'uv run pytest'
+depends = [':sync']
+run = 'uv run --no-sync pytest'
 
 [tasks.check]
 depends = [':quick-check', ':typecheck', ':test']
