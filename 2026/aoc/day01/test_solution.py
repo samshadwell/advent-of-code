@@ -24,9 +24,11 @@ EXAMPLE = """\
 76
 """
 
+
 def test_part1():
     input = parse(EXAMPLE)
     assert part1(input) == 186276
+
 
 def test_part2():
     input = parse(EXAMPLE)

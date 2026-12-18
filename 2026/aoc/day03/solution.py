@@ -1,12 +1,16 @@
 def parse(s: str) -> list[str]:
     return s.splitlines()
 
+
 def _has_square(input: list[str], corner: tuple[int, int], size: int) -> bool:
     r, c = corner
-    return input[r][c] == '#' and \
-        input[r][c+size-1] == '#' and \
-        input[r+size-1][c+size-1] == '#' and \
-        input[r+size - 1][c] == '#'
+    return (
+        input[r][c] == "#"
+        and input[r][c + size - 1] == "#"
+        and input[r + size - 1][c + size - 1] == "#"
+        and input[r + size - 1][c] == "#"
+    )
+
 
 def part1(input: list[str]) -> int:
     count = 0
@@ -17,12 +21,18 @@ def part1(input: list[str]) -> int:
                     count += 1
     return count
 
-def _has_rotated_square(input: list[str], corner: tuple[int, int], size: int, rot: int) -> bool:
+
+def _has_rotated_square(
+    input: list[str], corner: tuple[int, int], size: int, rot: int
+) -> bool:
     r, c = corner
-    return input[r][c+rot] == '#' and \
-        input[r+rot][c+size-1] == '#' and \
-        input[r+size-1][c+size-rot-1] == '#' and \
-        input[r+size-rot - 1][c] == '#'
+    return (
+        input[r][c + rot] == "#"
+        and input[r + rot][c + size - 1] == "#"
+        and input[r + size - 1][c + size - rot - 1] == "#"
+        and input[r + size - rot - 1][c] == "#"
+    )
+
 
 def part2(input: list[str]) -> int:
     count = 0
