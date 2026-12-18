@@ -1,5 +1,6 @@
 [tasks.quick-check]
-run = 'ruff check'
+# Formatting + linting since they're both fast
+run = 'ruff format --check && ruff check'
 
 [tasks.sync]
 run = 'uv sync --locked'
@@ -14,6 +15,9 @@ run = 'uv run --no-sync pytest'
 
 [tasks.check]
 depends = [':quick-check', ':typecheck', ':test']
+
+[tasks.fix]
+run = 'ruff format && ruff check --fix'
 
 [tasks.main]
 run = 'uv run python -m aoc'
