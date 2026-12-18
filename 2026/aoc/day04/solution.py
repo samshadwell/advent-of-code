@@ -16,10 +16,15 @@ def valid_instruction_len(barcode: str, l: int) -> bool:
         return False
 
     for start in range(l):
-        every_nth = set(barcode[start::l])
-        every_nth.discard("?")
-        if len(every_nth) > 1:
-            return False
+        seen = None
+        for i in range(start, len(barcode), l):
+            char = barcode[i]
+            if char == "?":
+                continue
+            if seen is None:
+                seen = char
+            elif char is not seen:
+                return False
     return True
 
 
