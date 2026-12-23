@@ -25,11 +25,11 @@ EXAMPLE = """\
 """
 
 
-def test_part1():
+def test_part1() -> None:
     input = parse(EXAMPLE)
     assert part1(input) == 186276
 
 
-def test_part2():
+def test_part2() -> None:
     input = parse(EXAMPLE)
     assert part2(input) == 193050

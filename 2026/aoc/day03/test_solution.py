@@ -67,7 +67,7 @@ p1_testdata = [
 
 
 @pytest.mark.parametrize("input,expected", p1_testdata)
-def test_part1(input: str, expected: int):
+def test_part1(input: str, expected: int) -> None:
     result = part1(parse(input))
     assert result == expected
 
@@ -153,6 +153,6 @@ p2_testdata = [
 
 
 @pytest.mark.parametrize("input,expected", p2_testdata)
-def test_part2(input: str, expected: int):
+def test_part2(input: str, expected: int) -> None:
     result = part2(parse(input))
     assert result == expected
