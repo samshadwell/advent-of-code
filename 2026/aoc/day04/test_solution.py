@@ -12,12 +12,12 @@ o??v???y
 """
 
 
-def test_part1():
+def test_part1() -> None:
     input = parse(EXAMPLE)
     assert part1(input) == 16
 
 
-def test_part2():
+def test_part2() -> None:
     input = parse(
         dedent("""\
         rro??

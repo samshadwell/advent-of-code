@@ -5,12 +5,12 @@ EXAMPLE = """\
 """
 
 
-def test_parse():
+def test_parse() -> None:
     input = parse(EXAMPLE)
     assert input == [Append(9), Mult(9), Div(2), Substitute(1, 9), Octal(), Backspace()]
 
 
-def test_apply():
+def test_apply() -> None:
     # Append
     assert apply(0, Append(3)) == 3
     assert apply(3, Append(3)) == 33
@@ -32,11 +32,11 @@ def test_apply():
     assert apply(0, Backspace()) == 0
 
 
-def test_part1():
+def test_part1() -> None:
     input = parse(EXAMPLE)
     assert part1(input) == 4268
 
 
-def test_part2():
+def test_part2() -> None:
     input = parse(EXAMPLE)
     assert part2(input) == 35332647
