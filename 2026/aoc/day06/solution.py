@@ -1,5 +1,6 @@
 import re
 from collections import defaultdict, deque
+from fractions import Fraction
 
 graph = dict[int, set[int]]
 
@@ -92,9 +93,7 @@ def find(grid: list[list[int]], n: int) -> point:
     raise RuntimeError(f"failed to find item {n} in grid")
 
 
-def p2_generic(
-    g: graph, t1: point, t2: point, t3: point, target: int
-) -> tuple[float, float]:
+def p2_generic(g: graph, t1: point, t2: point, t3: point, target: int) -> point:
     # We're essentially doing a change of basis from our own coordinate system
     # defined by the grid alignment into the one given by (1,2,3) being in the
     # input positions.
@@ -130,8 +129,8 @@ def p2_generic(
     # which has a closed-form solution
     determinant = u[0] * v[1] - v[0] * u[1]
     assert determinant != 0
-    alpha = (v[1] * w[0] - v[0] * w[1]) / determinant
-    beta = (-u[1] * w[0] + u[0] * w[1]) / determinant
+    alpha = Fraction(v[1] * w[0] - v[0] * w[1], determinant)
+    beta = Fraction(-u[1] * w[0] + u[0] * w[1], determinant)
 
     # Now that we know alpha and beta, consider a new coordinate system B
     # in which lights with IDs 1,2, and 3 are in the absolute positions given
@@ -150,9 +149,12 @@ def p2_generic(
     u_hat = (t2[0] - origin_hat[0], t2[1] - origin_hat[1])
     v_hat = (t3[0] - origin_hat[0], t3[1] - origin_hat[1])
     x = alpha * u_hat[0] + beta * v_hat[0] + origin_hat[0]
+    # by construction of the problems these had better be integers...
+    assert x.is_integer()
     y = alpha * u_hat[1] + beta * v_hat[1] + origin_hat[1]
-    return (x, y)
+    assert y.is_integer()
+    return (int(x), int(y))
 
 
-def part2(g: graph) -> tuple[float, float]:
+def part2(g: graph) -> point:
     return p2_generic(g, (47, 30), (29, 59), (56, 35), 2026)
