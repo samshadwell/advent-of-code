@@ -97,30 +97,36 @@ def p2_generic(
 ) -> tuple[float, float]:
     # We're essentially doing a change of basis from our own coordinate system
     # defined by the grid alignment into the one given by (1,2,3) being in the
-    # input positions
-    # Start by finding the positions of (1,2,3) and target in our coordinate system
+    # input positions.
+    # Here's a better explanation than I can provide:
+    # https://www.3blue1brown.com/lessons/change-of-basis/
+    # Start by finding the positions of lights with IDs (1,2,3) and the target ID
+    # in our alignment/orientation of the grid.
     grid = align_grid(g)
     a1 = find(grid, 1)
     a2 = find(grid, 2)
     a3 = find(grid, 3)
     t = find(grid, target)
 
-    # Define a new coordinate system, A
-    # Let our new origin be a1, and let vectors u and v to form the bases of A.
-    # u is the vector from a1 -> a2, v is a1 -> a3. w is a1 -> target. Because
+    # Define a new coordinate system, A. Let a1, a2, and a3 be the absolute
+    # positions of lights with IDs 1, 2, and 3, respectively
+    # - Let our new origin be a1
+    # - u is defined as the vector from origin to light 1, or a1 -> a2
+    # - v is defined as the vector from origin to light 2, or a1 -> a3
+    # - w is the vector from origin to target light, a1 -> t
     # As long as u and v are not parallel, we can express w as a combination of
     # u and v, w = alpha*u + beta*v
-    # Importantly, in any rotations/flips/translations of A, alpha and beta will
-    # be the same
+    # This lets us define the target's light's position relative to the lights (1,2,3),
+    # independent of how we might define the absolute positions of those lights
     origin = a1
     u = (a2[0] - origin[0], a2[1] - origin[1])
     v = (a3[0] - origin[0], a3[1] - origin[1])
     w = (t[0] - origin[0], t[1] - origin[1])
 
     # We can alternately express w = alpha*u + beta*v as matrix multiplication:
-    # [u_x | v_x][alpha] = [w_x]
-    # [u_y | v_y][beta ]   [w_y]
-    # To solve for alpha and beta, we simply need to invert the 2x2 matrix,
+    # [u_x v_x][alpha] = [w_x]
+    # [u_y v_y][beta ]   [w_y]
+    # To solve for alpha and beta, we can invert the 2x2 [u|v] matrix,
     # which has a closed-form solution
     determinant = u[0] * v[1] - v[0] * u[1]
     assert determinant != 0
@@ -128,11 +134,18 @@ def p2_generic(
     beta = (-u[1] * w[0] + u[0] * w[1]) / determinant
 
     # Now that we know alpha and beta, consider a new coordinate system B
-    # in which (1,2,3) are in the positions input. As before, we define
-    # the origin (now origin_hat) to be the position of 1. u_hat is the same as
-    # u, but described in the coordinates of B. v_hat is similar.
-    # Because B is a rotation/flip/translation of A, our target value will be
-    # found at the same alpha/beta combination of u_hat and v_hat as before.
+    # in which lights with IDs 1,2, and 3 are in the absolute positions given
+    # by the input t1, t2, and t3 respectively.
+    # - origin_hat is t1
+    # - u_hat is the vector from origin to 1, or t1 -> t2
+    # - v_hat is the vector from origin to 2, or t1 -> t3
+    # - w_hat is the vector from origin to target light, t1 -> t_hat
+    # Because B is a rotation/flip/translation of A,
+    # the same alpha and beta tell us how u_hat and v_hat relate to w_hat:
+    #   w_hat = alpha*u_hat + beta*v_hat
+    # by definition, w_hat = t_hat - origin_hat, so:
+    #  t_hat - origin_hat = alpha*u_hat + beta*v_hat
+    #  t_hat = alpha*u_hat + beta*v_hat + origin_hat
     origin_hat = t1
     u_hat = (t2[0] - origin_hat[0], t2[1] - origin_hat[1])
     v_hat = (t3[0] - origin_hat[0], t3[1] - origin_hat[1])
