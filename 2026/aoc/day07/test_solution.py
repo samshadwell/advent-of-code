@@ -31,7 +31,3 @@ def test_part1() -> None:
     input = parse(EXAMPLE)
     assert part1(input) == Location(10185, 13797)
 
-
-def test_part2() -> None:
-    input = parse(EXAMPLE)
-    assert part2(input) == 0

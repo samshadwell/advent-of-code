@@ -2,6 +2,8 @@ import re
 from dataclasses import dataclass
 from typing import assert_never
 
+from z3 import Real, Solver, sat
+
 
 @dataclass(frozen=True, slots=True)
 class Location:
@@ -53,8 +55,8 @@ def parse_single(s: str) -> tuple[str, Instruction]:
     raise RuntimeError(f"could not parse string {s}")
 
 
-def parse(s: str) -> dict[str, Instruction]:
-    return dict(parse_single(l) for l in s.splitlines())
+def parse(s: str) -> list[tuple[str, Instruction]]:
+    return [parse_single(l) for l in s.splitlines()]
 
 
 def part1_helper(
@@ -79,9 +81,44 @@ def part1_helper(
     return result
 
 
-def part1(rules: dict[str, Instruction]) -> Location:
-    return part1_helper(rules, {}, "SHOVEL")
+def part1(rules: list[tuple[str, Instruction]]) -> Location:
+    return part1_helper(dict(rules), {}, "SHOVEL")
 
 
-def part2(rules: dict[str, Instruction]) -> Location:
-    return part1_helper(rules, {}, "X")
+def ensure_vars(label: str, vars: dict[str, tuple]) -> tuple:
+    if label in vars:
+        return vars[label]
+    x = Real(f"{label}_x")
+    y = Real(f"{label}_y")
+    vars[label] = (x, y)
+    return (x, y)
+
+
+def part2(rules: list[tuple[str, Instruction]]) -> Location:
+    vars: dict[str, tuple] = {}
+    constraints = []
+    for lhs, instr in rules:
+        l_x, l_y = ensure_vars(lhs, vars)
+        match instr:
+            case Fixed(loc):
+                constraints.append(l_x == loc.x)
+                constraints.append(l_y == loc.y)
+            case Relative(lbl, loc):
+                a_x, a_y = ensure_vars(lbl, vars)
+                constraints.append(l_x == a_x + loc.x)
+                constraints.append(l_y == a_y + loc.y)
+            case Between(a, b):
+                a_x, a_y = ensure_vars(a, vars)
+                b_x, b_y = ensure_vars(b, vars)
+                constraints.append(l_x == a_x / 2 + b_x / 2)
+                constraints.append(l_y == a_y / 2 + b_y / 2)
+
+    solver = Solver()
+    solver.add(constraints)
+    if solver.check() != sat:
+        raise RuntimeError("unsatisfiable equations")
+    model = solver.model()
+    x_x, x_y = vars["X"]
+    x = model.eval(x_x, model_completion=True)
+    y = model.eval(x_y, model_completion=True)
+    return Location(x, y)
