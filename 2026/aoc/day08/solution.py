@@ -1,3 +1,4 @@
+from bisect import bisect_right
 from dataclasses import dataclass
 
 
@@ -37,26 +38,19 @@ def get_bounds(p: Problem, upto: int) -> list[int]:
     return bounds
 
 
-def which_generation(idx: int, bounds: list[int], upper_gen: int) -> int:
-    while upper_gen >= 0 and bounds[upper_gen] > idx:
-        upper_gen -= 1
-    return upper_gen + 1
-
-
-def reverse(p: Problem, idx: int, bounds: list[int], upper_gen: int) -> int:
-    if idx < len(p.seed):
-        return idx
-    gen = which_generation(idx, bounds, upper_gen)
-    end = bounds[gen]
-    return reverse(p, (end - idx - 1) + (gen - 1), bounds, gen)
+def resolve_seed_idx(p: Problem, idx: int, bounds: list[int]) -> int:
+    while idx >= len(p.seed):
+        gen = bisect_right(bounds, idx)
+        end = bounds[gen]
+        idx = (end - idx - 1) + (gen - 1)
+    return idx
 
 
 def part2(p: Problem) -> str:
     real_start = (p.start - 1) + 100000000000000
     real_end = real_start + p.len
     bounds = get_bounds(p, real_end)
-    reversed = ""
-    for idx in range(real_start, real_end):
-        seed_idx = reverse(p, idx, bounds, len(bounds) - 1)
-        reversed += p.seed[seed_idx]
-    return reversed
+    chars = [
+        p.seed[resolve_seed_idx(p, idx, bounds)] for idx in range(real_start, real_end)
+    ]
+    return "".join(chars)
